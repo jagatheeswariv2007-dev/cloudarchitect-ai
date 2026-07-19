@@ -1,0 +1,111 @@
+.architecture-canvas {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  flex: 1;
+  min-height: 0;
+  padding: 1.25rem 1.5rem 1.5rem;
+}
+
+.architecture-canvas__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.architecture-canvas__title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.architecture-canvas__subtitle {
+  margin: 0.25rem 0 0;
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+}
+
+.architecture-canvas__status {
+  flex-shrink: 0;
+  padding: 0.35rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: rgba(15, 23, 42, 0.65);
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.architecture-canvas__status--generated {
+  border-color: rgba(52, 211, 153, 0.35);
+  background: rgba(16, 185, 129, 0.12);
+  color: #6ee7b7;
+}
+
+.architecture-canvas__empty-banner {
+  padding: 0.875rem 1rem;
+  border: 1px solid rgba(96, 165, 250, 0.22);
+  border-radius: 0.75rem;
+  background: rgba(37, 99, 235, 0.08);
+  color: var(--text-secondary);
+  font-size: 0.8125rem;
+  line-height: 1.55;
+}
+
+.architecture-canvas__empty-banner strong {
+  color: var(--text-primary);
+}
+
+.architecture-canvas__workspace {
+  position: relative;
+  flex: 1;
+  min-height: 24rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background:
+    radial-gradient(circle at top, rgba(37, 99, 235, 0.08), transparent 42%),
+    linear-gradient(180deg, rgba(15, 23, 42, 0.95) 0%, rgba(2, 6, 23, 0.98) 100%);
+  overflow: hidden;
+}
+
+.architecture-canvas__connections {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.architecture-canvas__connection {
+  fill: none;
+  stroke: rgba(96, 165, 250, 0.55);
+  stroke-width: 0.35;
+  stroke-linecap: round;
+}
+
+.architecture-canvas__grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(4, minmax(5.5rem, auto));
+  gap: 1rem;
+  height: 100%;
+  padding: 1.5rem;
+  align-items: center;
+  justify-items: center;
+}
+
+@media (max-width: 900px) {
+  .architecture-canvas__grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    padding: 1rem;
+  }
+
+  .architecture-canvas__workspace {
+    min-height: auto;
+  }
+}
