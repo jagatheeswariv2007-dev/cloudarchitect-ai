@@ -2,6 +2,7 @@ import cors from "cors";
 import dotenv from "dotenv";
 import express from "express";
 import healthRouter from "./routes/health";
+import architectureRouter from "./routes/architecture";
 
 dotenv.config();
 
@@ -17,11 +18,13 @@ app.use(
 app.use(express.json());
 
 app.use("/api", healthRouter);
+app.use("/api/architecture", architectureRouter);
 
 app.get("/", (_req, res) => {
   res.json({
     message: "CloudArchitect AI API",
     healthCheck: "/api/health",
+    generateArchitecture: "/api/architecture/generate",
   });
 });
 

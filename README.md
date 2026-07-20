@@ -65,7 +65,7 @@ copy .env.example .env
 npm run dev
 ```
 
-The UI runs at `http://localhost:5173`. During development, `/api` requests are proxied to the backend.
+The UI runs at `http://localhost:5174`. During development, `/api` requests are proxied to the backend.
 
 ### Build for Production
 

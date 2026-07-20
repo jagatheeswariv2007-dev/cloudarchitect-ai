@@ -7,6 +7,34 @@ export type AwsServiceId =
   | "vpc"
   | "cloudfront";
 
+// Gemini API response types
+export interface GeminiService {
+  name: string;
+  category: string;
+  reason: string;
+}
+
+export interface GeminiConnection {
+  from: string;
+  to: string;
+}
+
+export interface GeminiArchitecture {
+  services: GeminiService[];
+  connections: GeminiConnection[];
+}
+
+export interface GeminiResponse {
+  architecture: GeminiArchitecture;
+  summary: string;
+  notes: string[];
+}
+
+// API request type
+export interface GenerateArchitectureRequest {
+  prompt: string;
+}
+
 export interface SidebarService {
   id: AwsServiceId;
   name: string;
