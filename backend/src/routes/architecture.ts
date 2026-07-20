@@ -1,5 +1,5 @@
 import { Router, Request, Response } from "express";
-import { generateArchitecture } from "../services/geminiService";
+import { generateArchitecture, RateLimitError } from "../services/geminiService";
 
 const router = Router();
 
@@ -44,6 +44,15 @@ router.post("/generate", async (req: Request, res: Response) => {
     res.json(architecture);
   } catch (error) {
     console.error("Architecture generation error:", error);
+
+    // Handle rate-limit / quota exhaustion (HTTP 429)
+    if (error instanceof RateLimitError) {
+      res.status(429).json({
+        error: "Rate limit exceeded",
+        message: "AI generation is temporarily unavailable due to API quota limits. Showing a sample architecture instead.",
+      });
+      return;
+    }
 
     // Handle specific error types
     if (error instanceof Error) {

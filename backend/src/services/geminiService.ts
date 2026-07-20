@@ -21,10 +21,26 @@ export interface ArchitectureResponse {
   notes: string[];
 }
 
-// Initialize Gemini AI
-const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY || "");
-
 const MODEL_NAME = "gemini-2.0-flash";
+
+// Lazily initialize the Gemini client so process.env.GEMINI_API_KEY
+// is read AFTER dotenv.config() has been called in index.ts.
+let genAI: GoogleGenerativeAI;
+
+function getGenAI(): GoogleGenerativeAI {
+  if (!genAI) {
+    genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY || "");
+  }
+  return genAI;
+}
+
+// Custom error class for rate-limit / quota failures
+export class RateLimitError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "RateLimitError";
+  }
+}
 
 const SYSTEM_PROMPT = `You are an expert AWS cloud architect. Given a user's application requirements, generate an optimal AWS architecture.
 
@@ -63,12 +79,24 @@ export async function generateArchitecture(
     throw new Error("GEMINI_API_KEY is not configured");
   }
 
-  const model = genAI.getGenerativeModel({
+  const model = getGenAI().getGenerativeModel({
     model: MODEL_NAME,
     systemInstruction: SYSTEM_PROMPT,
   });
 
-  const result = await model.generateContent(prompt);
+  let result;
+  try {
+    result = await model.generateContent(prompt);
+  } catch (err: unknown) {
+    // Detect 429 Too Many Requests from the Gemini API.
+    // The @google/generative-ai library wraps fetch errors and
+    // surfaces them with status info in the message string.
+    const msg = err instanceof Error ? err.message : String(err);
+    if (msg.includes("429") || msg.includes("Too Many Requests") || msg.includes("RESOURCE_EXHAUSTED")) {
+      throw new RateLimitError(msg);
+    }
+    throw err;
+  }
   const response = await result.response;
   const text = response.text();
 
